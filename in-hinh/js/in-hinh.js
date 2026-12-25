@@ -179,17 +179,15 @@ ${laMenu ? '' : `<div id="${id}-mo-ghep" class="mo-ghep" hidden><p>Anh/chị t�
 <section class="o" id="${id}-o-tien" hidden><h2><span class="so">4</span>Tiền in</h2><table class="tien"><tbody id="${id}-tien"></tbody></table></section>
 <section class="o thu-gia"><h2>Khung cho chủ tiệm thử</h2><p>Khách sẽ không thấy khung này. Sửa giá ở đây để thử, tải lại trang là về giá cũ.</p>
 <button type="button" id="${id}-mau" style="width:100%;margin:8px 0">${m.mau}</button>${laMenu ? `<button type="button" id="${id}-mau-giay" style="width:100%;margin:0 0 8px">Nạp 13 món mẫu vào phần làm menu từ giấy</button>` : ''}<div id="${id}-gia"></div></section>
-<section class="o" id="${id}-o-tt" hidden><h2><span class="so">5</span>Thông tin nhận hàng</h2>
+<p id="${id}-loi" class="loi ca-hang" role="alert"></p>
+</div>
+<section class="o ca-hang" id="${id}-buoc-lai" hidden><h2 tabindex="-1"><span class="so">5</span>Xem lại đơn</h2>
+<div id="${id}-lai-to" class="cac-to" style="margin-bottom:16px"></div><p id="${id}-lai-lech" class="lech" hidden></p><div id="${id}-tom-tat" class="tom-tat"></div>
 <label>Họ tên <input id="${id}-ho-ten" autocomplete="name"></label>
 <label>Số điện thoại / Zalo <input id="${id}-sdt" inputmode="tel" autocomplete="tel"></label>
-<label>Dặn thêm cho tiệm <textarea id="${id}-ghi-chu" rows="2"></textarea></label>
-<p id="${id}-loi" class="loi" role="alert"></p><button type="button" id="${id}-xem-lai" class="chinh">Xem lại đơn</button></section>
-</div>
-<section class="o ca-hang" id="${id}-buoc-lai" hidden><h2 tabindex="-1"><span class="so">6</span>Xem lại đơn</h2>
-<div id="${id}-lai-to" class="cac-to" style="margin-bottom:16px"></div><p id="${id}-lai-lech" class="lech" hidden></p><div id="${id}-tom-tat" class="tom-tat"></div>
 <label><input type="checkbox" id="${id}-dong-y"> Tôi đã xem kỹ hình, khổ giấy và số tiền</label>
 <p id="${id}-loi-gui" class="loi" role="alert"></p><button type="button" id="${id}-xac-nhan" class="chinh" disabled>Đặt in</button><button type="button" id="${id}-sua" style="width:100%;margin-top:10px">Quay lại sửa</button></section>
-<section class="o ca-hang" id="${id}-buoc-xong" hidden><h2 tabindex="-1"><span class="so">7</span>Theo dõi đơn</h2>
+<section class="o ca-hang" id="${id}-buoc-xong" hidden><h2 tabindex="-1"><span class="so">6</span>Theo dõi đơn</h2>
 <p class="xem-thu o-trong"><b>Đơn giả.</b> Đừng chuyển tiền. Trạng thái tự đổi sau vài giây.</p>
 <div class="o-qr">Mã QR đúng số tiền sẽ hiện ở đây khi chạy thật</div>
 <p style="text-align:center">Số tiền: <b id="${id}-q-tien"></b><br>Nội dung: <b id="${id}-q-ma"></b></p>
@@ -285,7 +283,7 @@ const tt = a.querySelector('.mo-anh'), net = kho => VeTo.doNet(h, kho, 1, k.kieu
       $('d-to').textContent = ds.length ? t.to.toLocaleString('vi-VN') + ' tờ' : 'Giá mỗi tờ';
       $('d-tien').textContent = tien(ds.length ? t.tong : tienTo({ kho: k.kho, soHinh: k.moiTo || 1, haiMat: k.mat === 2, ep: ep() }).tong);
       $('d-nut').textContent = ds.length ? 'Đặt in' : m.nut;
-      for (const x of ['o-to', 'o-tien', 'o-tt']) $(x).hidden = !ds.length;
+      for (const x of ['o-to', 'o-tien']) $(x).hidden = !ds.length;
       $('day').hidden = $('buoc-dat').hidden;
     }
     // Lấy hình lệch nhiều nhất của khách làm ví dụ; chưa có hoặc đều vừa giấy thì dùng hình mẫu
@@ -409,21 +407,22 @@ const tt = a.querySelector('.mo-anh'), net = kho => VeTo.doNet(h, kho, 1, k.kieu
     const moBuoc = b => { for (const x of ['buoc-dat', 'buoc-lai', 'buoc-xong']) $(x).hidden = x !== b; capNhat(); scrollTo(0, 0); $(b).querySelector('h2').focus({ preventScroll: true }); };
     const tenHinh = hs => { const d = new Map(); for (const h of hs) d.set(h, (d.get(h) || 0) + 1); return [...d].map(([h, n]) => h.ten + (n > 1 ? ` (${n} lần)` : '')).join(', '); };
     const phieu = () => cacTo().map((t, i) => `${i + 1}. ${G[t.kho].ten}, ${t.haiMat ? '2 mặt' : '1 mặt'}${t.soHinh > 1 ? `, ghép ${t.soHinh} hình` : ''}${t.tu ? `, khách tự xếp, để trắng ${phanTram(GhepTuDo.trong(t.tu, t.kho))}` : ''}, ${t.ep ? 'ép plastic' : 'không ép'}, ${t.ban} tờ\n   ` + (t.haiMat ? `Trước: ${t.hinh[0].ten}\n   Sau: ${t.hinh[1].ten}` : tenHinh(t.hinh))).join('\n')
-      + `\n\n${tuGhep() ? 'In đúng như tờ khách đã xếp' : k.kieu === 'phu' ? 'Phủ kín giấy' : 'Giữ nguyên, chừa viền'}${coLamMenu() ? '\nMenu do app làm từ giấy ghi món (mẫu tiện lợi)' : ''}\nNgười nhận: ${$('ho-ten').value.trim()}, ${$('sdt').value.trim()}` + ($('ghi-chu').value.trim() ? `\nDặn thêm: ${$('ghi-chu').value.trim()}` : '');
-    $('xem-lai').onclick = () => {
-      const loi = !$('ho-ten').value.trim() ? 'Anh/chị điền họ tên giúp.' : !/^(0|\+?84)\d{9}$/.test($('sdt').value.replace(/[\s.-]/g, '')) ? 'Số điện thoại chưa đúng, cần đủ 10 số.' : '';
-      $('loi').textContent = loi || (cacTo().length ? '' : 'Chưa có tờ ghép nào. Anh/chị mở trình ghép hình trước.');
-      if ($('loi').textContent) return;
+      + `\n\n${tuGhep() ? 'In đúng như tờ khách đã xếp' : k.kieu === 'phu' ? 'Phủ kín giấy' : 'Giữ nguyên, chừa viền'}${coLamMenu() ? '\nMenu do app làm từ giấy ghi món (mẫu tiện lợi)' : ''}\nNgười nhận: ${$('ho-ten').value.trim()}, ${$('sdt').value.trim()}`;
+    const loiKhach = () => !$('ho-ten').value.trim() ? ['ho-ten', 'Anh/chị điền họ tên giúp.'] : !/^(0|\+?84)\d{9}$/.test($('sdt').value.replace(/[\s.-]/g, '')) ? ['sdt', 'Số điện thoại chưa đúng, cần đủ 10 số.'] : null;
+    const xemLai = () => { // bấm Đặt in là vào thẳng phần xem lại
+      $('loi').textContent = cacTo().length ? '' : 'Chưa có tờ ghép nào. Anh/chị mở trình ghép hình trước.';
+      if ($('loi').textContent) return $('loi').scrollIntoView({ block: 'center' });
+      $('loi-gui').textContent = '';
       const ts = cacTo();
       veCacTo($('lai-to'), ts);
       const nLech = tuGhep() ? 0 : ds.filter(h => VeTo.lech(h, k.kieu) >= LECH_TOI_DA).length;
       $('lai-lech').hidden = !nLech;
       $('lai-lech').textContent = `${nLech} ${laMenu ? 'mặt menu' : 'hình'} lệch khổ giấy từ 10% trở lên, ${k.kieu === 'phu' ? 'sẽ mất phần mép' : 'sẽ có viền trắng'}. Anh/chị xem kỹ hình phía trên.`;
-      $('tom-tat').textContent = phieu() + '\n\nTổng cộng: ' + tien(tinhDon(ts).tong);
+      $('tom-tat').textContent = phieu().split('\nNgười nhận:')[0] + '\n\nTổng cộng: ' + tien(tinhDon(ts).tong);
       $('dong-y').checked = false; $('xac-nhan').disabled = true;
       moBuoc('buoc-lai');
     };
-    $('d-nut').onclick = () => ds.length ? $('o-tt').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }) : $('tep').click();
+    $('d-nut').onclick = () => ds.length ? xemLai() : $('tep').click();
     $('dong-y').onchange = e => { $('xac-nhan').disabled = !e.target.checked; };
     $('sua').onclick = () => moBuoc('buoc-dat');
     let choGui = null; // giữ mã đơn khi mạng rớt, khách bấm lại không thành hai đơn
@@ -436,18 +435,19 @@ const tt = a.querySelector('.mo-anh'), net = kho => VeTo.doNet(h, kho, 1, k.kieu
     async function guiDon() {
       $('loi-gui').textContent = ''; dangGui('Đang chuẩn bị file in');
       try {
-        const ts = cacTo(), soTien = tinhDon(ts).tong, tom = phieu().split('\nNgười nhận:')[0].trim().slice(0, 1200), ten = $('ho-ten').value.trim(), sdt = $('sdt').value.trim(), ghiChu = $('ghi-chu').value.trim();
-        const vet = JSON.stringify([soTien, tom, ten, sdt, ghiChu]);
+        const ts = cacTo(), soTien = tinhDon(ts).tong, tom = phieu().split('\nNgười nhận:')[0].trim().slice(0, 1200), ten = $('ho-ten').value.trim(), sdt = $('sdt').value.trim();
+        const vet = JSON.stringify([soTien, tom, ten, sdt]);
         if (choGui?.vet !== vet) choGui = { vet, ma: maMoi() };
         const tep = await XuatIn.xuat(ts, { kieu: k.kieu, laMenu, bao: (i, n) => dangGui(n > 1 ? `Đang chuẩn bị tờ ${i}/${n}` : 'Đang chuẩn bị file in') });
         const to = ts.map(t => ({ kho: t.kho, soHinh: t.soHinh, haiMat: !!t.haiMat, ep: !!t.ep, ban: t.ban })), ep = to.reduce((s, t) => s + (t.ep ? t.ban : 0), 0);
         choGui.dangCho = true; dangGui('Đang gửi đơn');
-        parent.postMessage({ nb: 'don', don: { ma: choGui.ma, soTien, ten, sdt, ghiChu, tomTat: tom, sauIn: ep ? [{ ten: 'Ép plastic', so: ep, dv: 'tờ', xongLuc: null }] : [] },
-          gui: { phieu: { ma: choGui.ma, ten, sdt, ghiChu, dongY: true, soTien, tomTat: tom, lamMenu: coLamMenu(), to }, tep } }, '*');
+        parent.postMessage({ nb: 'don', don: { ma: choGui.ma, soTien, ten, sdt, tomTat: tom, sauIn: ep ? [{ ten: 'Ép plastic', so: ep, dv: 'tờ', xongLuc: null }] : [] },
+          gui: { phieu: { ma: choGui.ma, ten, sdt, dongY: true, soTien, tomTat: tom, lamMenu: coLamMenu(), to }, tep } }, '*');
       } catch (e) { dangGui(''); $('loi-gui').textContent = e.nang ? 'Đơn nhiều hình quá, anh/chị tách làm hai đơn giúp.' : 'Máy chưa tạo được file in. Anh/chị thử lại, hoặc gửi hình qua Zalo cho tiệm.'; }
     }
     const maMoi = () => { const n = new Date(), p = x => String(x).padStart(2, '0'); return m.ma + p(n.getDate()) + p(n.getMonth() + 1) + [...crypto.getRandomValues(new Uint8Array(4))].map(b => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[b % 31]).join(''); };
     $('xac-nhan').onclick = () => {
+      const thieu = loiKhach(); if (thieu) { $('loi-gui').textContent = thieu[1]; $(thieu[0]).focus(); return; }
       if (parent !== window) return guiDon(); // trong app chung: gửi file lên tiệm rồi app chung hiện mã QR
       const n = new Date(), p = x => String(x).padStart(2, '0');
       $('q-ma').textContent = m.ma + p(n.getDate()) + p(n.getMonth() + 1) + Array.from({ length: 4 }, () => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.random() * 31 | 0]).join('');
@@ -459,9 +459,9 @@ const tt = a.querySelector('.mo-anh'), net = kho => VeTo.doNet(h, kho, 1, k.kieu
       hen = [1, 2, 3].map(i => setTimeout(() => li[i].classList.add('roi'), i * 3500));
       moBuoc('buoc-xong');
     };
-    $('moi').onclick = () => { hen.forEach(clearTimeout); ds = []; cacGhep = []; Object.assign(k, m.goc); $('ghi-chu').value = ''; veKieu(); veDs(); moBuoc('buoc-dat'); };
+    $('moi').onclick = () => { hen.forEach(clearTimeout); ds = []; cacGhep = []; Object.assign(k, m.goc); veKieu(); veDs(); moBuoc('buoc-dat'); };
 
-    const O = ['ho-ten', 'sdt', 'ghi-chu'];
+    const O = ['ho-ten', 'sdt'];
     const veLai = () => { veKieu(); veGia(); veDs(); };
     veLai();
     cacMuc[id] = {
