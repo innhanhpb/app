@@ -4,13 +4,15 @@
   const $ = i => document.getElementById(i), KHO = { tron: [1300, 1300], ngang: [1560, 1110], dung: [1110, 1560] };
   const VI = { 'Rang muối': ['Rang Muối', 'Hạt điều, muối'], 'Tỏi ớt': ['Tỏi Ớt', 'Hạt điều, tỏi, ớt, muối'], 'Kẹo điều': ['Kẹo Điều', 'Hạt điều, đường, mạch nha, mè'] };
   const CO = [8, 8.5, 9, 10, 11, 12], NAP = 14, so = n => String(n).replace('.', ',');
-  const T = { kieu: 'tron', co: 10, mau: 2, vi: 'Rang muối', xem: 'hop', to: 10, nsx: 'trong' };
+  const T = { kieu: 'tron', co: 10, mau: 2, vi: 'Rang muối', xem: 'hop', to: 10, nsx: 'bao' };
   const hinh = {}, tai = s => hinh[s] ||= new Promise((r, x) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => { delete hinh[s]; x(new Error(s)); }; i.src = s; });
   const F = { ten: s => `800 ${s}px Ten,Tenv,serif`, tenpf: s => `800 ${s}px Pf,Pfv,serif`, vi: s => `italic 700 ${s}px Lr,Lrv,serif`, vipf: s => `italic 900 ${s}px Pf,Pfv,serif`, lb: s => `400 ${s}px Lb,Lbv,cursive`, dam: s => `800 ${s}px BVN,BVNv,sans-serif`, thuong: s => `600 ${s}px BVN,BVNv,sans-serif` };
   const phong = Promise.all(Object.values(F).map(f => document.fonts.load(f(40), 'AaĐđƠơƯưẾếỏ'))).catch(() => { });
   const vua = (c, f, chu, co, rong) => { c.font = f(co); const w = c.measureText(chu).width; return w > rong ? co * rong / w : co; };
 
-  const hsd = () => { const n = +$('hsd').value; return n >= 1 && n <= 60 && n % 1 === 0 ? n : 0; };
+  // Ô NSX, HSD. bao: NSX in trên bao bì + số tháng; thang: ngày NSX + số tháng; ngay: ngày NSX + ngày HSD
+  const ngay = i => { const m = $(i).value.match(/^(\d\d)\/(\d\d)\/(20\d\d)$/), d = m && new Date(+m[3], m[2] - 1, +m[1]); return d && d.getDate() === +m[1] && d.getMonth() === m[2] - 1 ? d : null; };
+  const dongNgay = () => ['NSX: ' + (T.nsx === 'bao' ? 'in trên bao bì' : $('ngay-nsx').value || 'dd/mm/yyyy'), 'HSD: ' + (T.nsx === 'ngay' ? $('ngay-hsd').value || 'dd/mm/yyyy' : $('hsd').value + ' tháng')];
   function dong(c, chu, rong) { // xuống dòng theo từ
     const ra = []; let d = '';
     for (const t of chu.split(' ')) { const x = d ? d + ' ' + t : t; if (d && c.measureText(x).width > rong) { ra.push(d); d = t; } else d = x; }
@@ -52,8 +54,8 @@
     else { const [x0, y0, x1, y1] = m.loai, f = F.vipf, h = y1 - y0, co = vua(c, f, vi, Math.min(h * .84, 68), x1 - x0 + 10);
       nghieng(c, vi, f, (x0 + x1) / 2 + (m.lechVi || 0), y0 + h * (mau === 1 ? .78 : .84), co, mau === 1 || pf ? 0 : -.035, t => { if (mau !== 1) { c.fillStyle = 'rgba(40,0,0,.6)'; c.fillText(t, 3, 4); } c.fillStyle = m.mauVi; c.fillText(t, 0, 0); }); }
     chuKhoi(c, 0, m, kieu === 'tron');
-    if (T.nsx === 'in') { // ô trắng: NSX, HSD
-      const [x0, y0, x1, y1] = m.o, ds = ['NSX: In trên bao bì', `HSD: ${hsd() || '...'} tháng kể từ NSX`], [a, b, d] = [1, 3, 5].map(i => parseInt(m.muc.slice(i, i + 2), 16));
+    { // ô trắng: NSX, HSD
+      const [x0, y0, x1, y1] = m.o, ds = dongNgay(), [a, b, d] = [1, 3, 5].map(i => parseInt(m.muc.slice(i, i + 2), 16));
       const co = Math.min(...ds.map(t => vua(c, F.dam, t, (y1 - y0) * .33, x1 - x0 - 26))); c.font = F.dam(co); c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillStyle = a * .3 + b * .59 + d * .11 < 110 ? m.muc : '#3a1512';
       ds.forEach((t, i) => c.fillText(t, (x0 + x1) / 2, (y0 + y1) / 2 + (i ? co * 1.02 : -co * .3)));
     }
@@ -123,8 +125,13 @@
   $('vi').append(...Object.keys(VI).map(n => { const b = document.createElement('button'); b.type = 'button'; b.dataset.v = n; b.textContent = n; return b; })); an($('vi'), T.vi); $('t-tp').value = VI[T.vi][1];
   chon('kieu', 'kieu', () => { $('o-co').hidden = T.kieu !== 'tron'; dsMau(); }); chon('co', 'co'); chon('mau', 'mau'); chon('kieu-xem', 'xem');
   let viCu = T.vi; chon('vi', 'vi', () => { if ([VI[viCu][1], ''].includes($('t-tp').value.trim())) $('t-tp').value = VI[T.vi][1]; viCu = T.vi; });
-  chon('nsx', 'nsx', () => { $('o-hsd').hidden = T.nsx !== 'in'; if (T.nsx === 'in') $('hsd').focus(); });
-  for (const i of ['t-ten', 't-tp', 't-dc', 't-dt', 'hsd']) $(i).addEventListener('input', veSau);
+  chon('nsx', 'nsx', () => { $('o-nsx').hidden = T.nsx === 'bao'; $('o-thang').hidden = T.nsx === 'ngay'; $('o-ngay').hidden = T.nsx !== 'ngay'; });
+  $('hsd').append(...Array.from({ length: 12 }, (_, i) => new Option(`${i + 1} tháng`, i + 1))); $('hsd').value = 6; $('hsd').addEventListener('change', veSau);
+  for (const i of ['ngay-nsx', 'ngay-hsd']) $(i).addEventListener('input', e => { // gõ số, tự thêm dấu /
+    const o = e.target; if (!e.inputType?.startsWith('delete')) { let s = o.value.replace(/^(\d)\//, '0$1/').replace(/^(\d\d\/)(\d)\//, '$10$2/').replace(/\D/g, '').slice(0, 8); o.value = s.length > 4 ? `${s.slice(0, 2)}/${s.slice(2, 4)}/${s.slice(4)}` : s.length > 2 ? `${s.slice(0, 2)}/${s.slice(2)}` : s; }
+    veSau();
+  });
+  for (const i of ['t-ten', 't-tp', 't-dc', 't-dt']) $(i).addEventListener('input', veSau);
 
   let dangCho = null; const nutDat = document.querySelector('.dat'), dangGui = co => { nutDat.disabled = co; nutDat.textContent = co ? 'Đang gửi đơn' : 'Đặt in tem'; };
   addEventListener('message', e => {
@@ -133,19 +140,19 @@
   });
   $('don-tem').addEventListener('submit', async e => {
     e.preventDefault(); const g = i => $(i).value.replace(/\s+/g, ' ').trim(), t = tienTem(T.kieu, T.co, T.to), sdt = g('sdt').replace(/\D/g, '').replace(/^84/, '0');
-    const loi = [['t-ten', !g('t-ten'), 'Anh/chị điền tên thương hiệu trên tem'], ['t-tp', !g('t-tp'), 'Anh/chị điền thành phần'], ['t-dc', !g('t-dc'), 'Anh/chị điền địa chỉ trên tem'], ['t-dt', !g('t-dt'), 'Anh/chị điền số điện thoại trên tem'], ['hsd', T.nsx === 'in' && !hsd(), 'Anh/chị điền hạn sử dụng từ 1 đến 60 tháng'], ['so-to', !t, 'Số tờ chưa đúng, đặt từ 5 đến 5.000 tờ'], ['ho-ten', !g('ho-ten'), 'Anh/chị điền tên người đặt'], ['sdt', !/^0\d{9}$/.test(sdt), 'Số điện thoại người đặt cần đủ 10 số'], ['dong-y', !$('dong-y').checked, 'Anh/chị đọc kỹ chữ trên tem rồi đánh dấu vào ô xác nhận']].find(x => x[1]);
+    const loi = [['t-ten', !g('t-ten'), 'Anh/chị điền tên thương hiệu trên tem'], ['t-tp', !g('t-tp'), 'Anh/chị điền thành phần'], ['t-dc', !g('t-dc'), 'Anh/chị điền địa chỉ trên tem'], ['t-dt', !g('t-dt'), 'Anh/chị điền số điện thoại trên tem'], ['ngay-nsx', T.nsx !== 'bao' && !ngay('ngay-nsx'), 'Anh/chị điền NSX đủ ngày/tháng/năm, ví dụ 05/01/2027'], ['ngay-hsd', T.nsx === 'ngay' && !ngay('ngay-hsd'), 'Anh/chị điền HSD đủ ngày/tháng/năm, ví dụ 05/07/2027'], ['ngay-hsd', T.nsx === 'ngay' && ngay('ngay-hsd') <= ngay('ngay-nsx'), 'HSD phải sau NSX, anh/chị xem lại giúp'], ['so-to', !t, 'Số tờ chưa đúng, đặt từ 5 đến 5.000 tờ'], ['ho-ten', !g('ho-ten'), 'Anh/chị điền tên người đặt'], ['sdt', !/^0\d{9}$/.test(sdt), 'Số điện thoại người đặt cần đủ 10 số'], ['dong-y', !$('dong-y').checked, 'Anh/chị đọc kỹ chữ trên tem rồi đánh dấu vào ô xác nhận']].find(x => x[1]);
     $('loi').textContent = loi ? loi[2] : ''; if (loi) return $(loi[0]).focus();
     // Bấm lại sau khi rớt mạng thì giữ nguyên mã, máy chủ nhận ra là một đơn
-    const dauVet = JSON.stringify([T.kieu, T.co, T.mau, T.vi, T.to, T.nsx, hsd(), ...['t-ten', 't-tp', 't-dc', 't-dt', 'ho-ten'].map(g), sdt]);
+    const dauVet = JSON.stringify([T.kieu, T.co, T.mau, T.vi, T.to, ...dongNgay(), ...['t-ten', 't-tp', 't-dc', 't-dt', 'ho-ten'].map(g), sdt]);
     const n = new Date(), hai = x => ('0' + x).slice(-2), ma = dangCho?.vet === dauVet ? dangCho.ma : 'TD' + hai(n.getDate()) + hai(n.getMonth() + 1) + [...crypto.getRandomValues(new Uint8Array(4))].map(b => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[b % 31]).join(''); dangCho = { vet: dauVet, ma };
     const kc = T.kieu === 'tron' ? `tròn ${so(T.co)} cm` : T.kieu === 'ngang' ? 'ngang 10x7 cm' : 'đứng 7x10 cm';
-    const tomTat = [`Tem ${kc}, mẫu ${T.mau}`, `${vn(T.to)} tờ A3 x ${t.moiTo} tem = ${vn(t.tem)} tem, ${vn(t.gia)}đ/tờ`, `Tên: ${g('t-ten')}`, `Loại: ${T.vi}`, `Thành phần: ${g('t-tp')}`, `Địa chỉ: ${g('t-dc')}`, `ĐT: ${g('t-dt')}`, `Ô trống: ${T.nsx === 'in' ? `NSX in trên bao bì, HSD ${hsd()} tháng kể từ NSX` : 'để trống'}`].join('\n');
+    const tomTat = [`Tem ${kc}, mẫu ${T.mau}`, `${vn(T.to)} tờ A3 x ${t.moiTo} tem = ${vn(t.tem)} tem, ${vn(t.gia)}đ/tờ`, `Tên: ${g('t-ten')}`, `Loại: ${T.vi}`, `Thành phần: ${g('t-tp')}`, `Địa chỉ: ${g('t-dc')}`, `ĐT: ${g('t-dt')}`, ...dongNgay()].join('\n');
     if (parent === window) { $('loi').textContent = 'Trang này gửi đơn khi mở trong app chung'; return; }
     // Hình một con tem gửi về tiệm, INNHANH dàn lên khuôn A3
     dangGui(true);
     try {
       const v = await veTem(T.kieu, T.mau), k = document.createElement('canvas'); k.width = v.width; k.height = v.height; const c = k.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, k.width, k.height); c.drawImage(v, 0, 0);
-      const tep = k.toDataURL('image/jpeg', .95).split(',')[1], tem = { kieu: T.kieu, co: T.kieu === 'tron' ? T.co : 0, mau: T.mau, vi: T.vi, ten: g('t-ten'), tp: g('t-tp'), dc: g('t-dc'), dt: g('t-dt'), hsd: T.nsx === 'in' ? hsd() : 0 };
+      const tep = k.toDataURL('image/jpeg', .95).split(',')[1], tem = { kieu: T.kieu, co: T.kieu === 'tron' ? T.co : 0, mau: T.mau, vi: T.vi, ten: g('t-ten'), tp: g('t-tp'), dc: g('t-dc'), dt: g('t-dt'), hsd: T.nsx === 'bao' ? +$('hsd').value : 0 };
       parent.postMessage({ nb: 'don', don: { ma, soTien: t.tong, ten: g('ho-ten'), sdt, ghiChu: '', tomTat, sauIn: [{ ten: 'Cắt bế', so: T.to, dv: 'tờ', xongLuc: null }] }, gui: { phieu: { ma, ten: g('ho-ten'), sdt, dongY: true, soTien: t.tong, tomTat, to: [{ ban: T.to, tem }] }, tep: [tep] } }, '*');
     } catch { dangGui(false); $('loi').textContent = 'Chưa tạo được hình tem, anh/chị bấm lại giúp.'; }
   });

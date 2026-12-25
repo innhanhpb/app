@@ -48,9 +48,13 @@
     <label for="t-tp">Thành phần</label><textarea id="t-tp" rows="2" maxlength="110"></textarea><p class="goi-y">Chữ gợi ý theo loại điều. Anh/chị sửa lại cho đúng công thức của mình.</p>
     <label for="t-dc">Địa chỉ</label><input id="t-dc" maxlength="110" autocomplete="off" placeholder="Số nhà, đường, phường xã, tỉnh">
     <label for="t-dt">Số điện thoại</label><input id="t-dt" maxlength="30" inputmode="tel" autocomplete="off" placeholder="0900 000 000">
-    <p class="nhan" id="nhan-nsx">Ô trống trên tem</p>
-    <div class="hai" id="nsx" role="group" aria-labelledby="nhan-nsx"><button type="button" data-o="trong" aria-pressed="true">Để trống</button><button type="button" data-o="in" aria-pressed="false">In NSX và HSD</button></div>
-    <div id="o-hsd" hidden><label for="hsd">Hạn sử dụng (tháng)</label><input id="hsd" type="number" min="1" max="60" step="1" inputmode="numeric" placeholder="6"><p class="goi-y">Trên tem sẽ ghi: “NSX: In trên bao bì” và “HSD: … tháng kể từ NSX”.</p></div>
+    <p class="nhan" id="nhan-nsx">NSX và HSD</p>
+    <div class="vi nsx" id="nsx" role="group" aria-labelledby="nhan-nsx"><button type="button" data-o="bao" aria-pressed="true">NSX in trên bao bì</button><button type="button" data-o="thang" aria-pressed="false">Ngày NSX, HSD theo tháng</button><button type="button" data-o="ngay" aria-pressed="false">Ngày NSX, ngày HSD</button></div>
+    <div class="hai">
+      <div id="o-nsx" hidden><label for="ngay-nsx">Ngày sản xuất (NSX)</label><input id="ngay-nsx" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="dd/mm/yyyy"></div>
+      <div id="o-thang"><label for="hsd">Hạn sử dụng (HSD)</label><select id="hsd"></select></div>
+      <div id="o-ngay" hidden><label for="ngay-hsd">Hạn sử dụng (HSD)</label><input id="ngay-hsd" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="dd/mm/yyyy"></div>
+    </div>
   </fieldset>
   <fieldset><legend>4. Số lượng</legend>
     <label for="so-to">Số tờ A3</label>

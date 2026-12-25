@@ -23,7 +23,7 @@ body{margin:0;font:16px/1.5 BVN,BVNv,system-ui,sans-serif;color:var(--chu);overf
 #ty-le{color:#fff0cd;margin:10px 4px 0;font-size:15px;text-align:center}#ty-le .en{color:#ffd9ab}
 fieldset{border:0;margin:0 0 14px;padding:16px;background:#fffaf0;border-radius:18px;border-top:5px solid var(--vang)}
 legend{float:left;width:100%;padding:0;margin:0 0 10px;font:700 italic 22px/1.3 Lr,Lrv,serif;color:var(--dam)}legend+*{clear:both}
-label,.nhan{display:block;font-weight:600;margin:14px 0 5px}input,textarea{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #d9b98a;border-radius:12px;padding:11px 13px;min-height:48px;resize:vertical}
+label,.nhan{display:block;font-weight:600;margin:14px 0 5px}input,textarea,select{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #d9b98a;border-radius:12px;padding:11px 13px;min-height:48px;resize:vertical}
 .goi-y{margin:5px 0 0;font-size:14px;color:var(--phu)}
 button{font:inherit;font-weight:600;min-height:46px;padding:8px 10px;border-radius:12px;border:1px solid #d9b98a;background:#fff;color:var(--dam);cursor:pointer}button:hover{border-color:var(--cam)}
 button[aria-pressed=true]{background:var(--dam);border-color:var(--dam);color:#fff}button[aria-pressed=true] .en{color:#ffe1b8}
@@ -50,3 +50,4 @@ footer{text-align:center;color:#ffe6bd;padding:6px 12px 120px;font-size:15px}foo
 @media(max-width:800px){.nho-noi{display:block;position:fixed;right:10px;bottom:98px;z-index:4;padding:5px;border:3px solid var(--vang);border-radius:16px;background:#fff8ea;box-shadow:0 6px 18px rgba(60,0,0,.35)}.nho-noi canvas{display:block;width:118px;height:118px}}
 .dat:disabled{opacity:.65;cursor:wait}
 .hai{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#hsd{padding-left:9px;padding-right:2px}

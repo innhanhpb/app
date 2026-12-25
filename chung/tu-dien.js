@@ -399,12 +399,15 @@ const TU_DIEN = [
   ["Mạng yếu, đơn chưa gửi được. Anh/chị bấm Đặt in lần nữa.", "Weak connection, the order was not sent. Please tap Order again."],
   ["Tiệm chưa nhận được đơn", "The shop has not received the order"],
   ["Quét mã để chuyển khoản, số tiền và nội dung đã điền sẵn", "Scan to pay. The amount and note are filled in."],
-  ["Ô trống trên tem", "Blank box on the label"],
-  ["Để trống", "Leave blank"],
-  ["In NSX và HSD", "Print dates"],
-  ["Hạn sử dụng (tháng)", "Shelf life (months)"],
-  ["Trên tem sẽ ghi: “NSX: In trên bao bì” và “HSD: … tháng kể từ NSX”.", "Shows the production date as printed on the package, and the shelf life in months from that date."],
-  ["Anh/chị điền hạn sử dụng từ 1 đến 60 tháng", "Please enter a shelf life of 1 to 60 months"],
+  ["NSX và HSD", "Production and expiry dates"],
+  ["NSX in trên bao bì", "Production date on the package"],
+  ["Ngày NSX, HSD theo tháng", "Production date, shelf life in months"],
+  ["Ngày NSX, ngày HSD", "Production date, expiry date"],
+  ["Ngày sản xuất (NSX)", "Production date"],
+  ["Hạn sử dụng (HSD)", "Expiry"],
+  ["Anh/chị điền NSX đủ ngày/tháng/năm, ví dụ 05/01/2027", "Please enter the full production date, e.g. 05/01/2027 (day/month/year)"],
+  ["Anh/chị điền HSD đủ ngày/tháng/năm, ví dụ 05/07/2027", "Please enter the full expiry date, e.g. 05/07/2027 (day/month/year)"],
+  ["HSD phải sau NSX, anh/chị xem lại giúp", "The expiry date must be after the production date"],
   ["Đang chuẩn bị file in", "Preparing print file"],
   ["Đơn nhiều hình quá, anh/chị tách làm hai đơn giúp.", "Too many photos for one order. Please split it into two."],
   ["Máy chưa tạo được file in. Anh/chị thử lại, hoặc gửi hình qua Zalo cho tiệm.", "Could not create the print file. Please try again, or send the photos to us on Zalo."]
@@ -414,6 +417,7 @@ const TU_DIEN = [
 const VIEC_EN = { 'cắt bế': 'die cutting', 'ép plastic': 'lamination', 'đóng quyển': 'binding', 'đóng quyển, bìa kiếng': 'binding, clear covers' }, DV_EN = { 'tờ': 'sheets', 'quyển': 'books' };
 const tenViec = s => s.split(' + ').map(x => VIEC_EN[x] || x).join(', ');
 const MAU_CAU = [
+  [/^(\d+) tháng$/, '$1 mo.'],
   [/^Cỡ này: (\d+) tem trên 1 tờ A3$/, 'This size: $1 labels per A3 sheet'], [/^([\d.]+) tờ x (\d+) tem = ([\d.]+) tem$/, '$1 sheets x $2 labels = $3 labels'], [/^Tổng ([\d.]+) tờ, ([\d.]+) tem$/, 'Total: $1 sheets, $2 labels'],
   [/^([\d.]+) – ([\d.]+) tờ$/, '$1 – $2 sheets'],
   [/^Nắp (\d+) cm, tem ([\d,]+) cm, chừa mỗi bên ([\d,]+) cm$/, 'Lid $1 cm, label $2 cm, $3 cm free on each side'], [/^Tem tròn ([\d,]+) cm$/, 'Round label $1 cm'],
