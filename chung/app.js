@@ -32,7 +32,7 @@
   function veDon() {
     const cua = (f['cua-toi'] ? JSON.parse(f['cua-toi']) : []).map(ma => docDonC(kho, ma)).filter(Boolean).reverse();
     $('so-don').textContent = cua.filter(p => !['da-giao', 'huy'].includes(p.trangThai)).length; $('so-don').hidden = $('so-don').textContent === '0';
-    if (!cua.length) return $('ds-don').replaceChildren(el('p', 'trong', 'Chưa có đơn nào. Anh/chị chọn Photo, Ảnh thẻ hoặc Tem điều ở trên để đặt.'));
+    if (!cua.length) return $('ds-don').replaceChildren(el('p', 'trong', 'Chưa có đơn tem nào. Đơn Photo và Ảnh thẻ xem ngay trong mục đó.'));
     $('ds-don').replaceChildren(...cua.map(p => {
       const a = el('article', 'the' + (['cho-lay', 'da-giao'].includes(p.trangThai) ? ' xong' : '')), h = el('h2'), con = p.sauIn.filter(x => !x.xongLuc).map(x => x.ten.toLowerCase());
       h.append(el('span', '', `${DICH_VU[p.dv].ten} ${p.ma}`), el('span', '', tien(p.soTien)));
@@ -82,9 +82,13 @@
 
   /* Chuyển mục. Mỗi dịch vụ mở lần đầu mới tải, sau đó giữ nguyên để khách không mất hình đang chọn. */
   const khung = {};
+  // Photo và Ảnh thẻ là trang riêng đang chạy: nạp thêm phần nhìn chung vào khung. Hỏng thì trang đó vẫn dùng được như cũ.
+  const ghep = i => { try { const d = i.contentDocument, dich = !d.querySelector('.en'), goc = new URL('chung/', location.href).href;
+    for (const c of ['nhung.css', ...(dich ? ['song-ngu.css'] : [])]) { const l = d.createElement('link'); l.rel = 'stylesheet'; l.href = goc + c; d.head.append(l); }
+    for (const c of ['ghep.js', ...(dich ? ['tu-dien.js', 'song-ngu.js'] : [])]) { const x = d.createElement('script'); x.src = goc + c; x.async = false; d.body.append(x); } } catch { } };
   function mo() {
     let m = location.hash.slice(1); if (!TRANG[m] && m !== 'don' && (THAT || m !== 'tiem')) m = 'photo';
-    if (TRANG[m] && !khung[m]) { const i = khung[m] = el('iframe'); i.title = document.querySelector(`[data-m="${m}"]`).textContent.trim(); i.src = TRANG[m]; $('khung').append(i); }
+    if (TRANG[m] && !khung[m]) { const i = khung[m] = el('iframe'); i.title = document.querySelector(`[data-m="${m}"]`).textContent.trim(); i.src = TRANG[m]; if (THAT && /^https:/.test(TRANG[m])) i.onload = () => ghep(i); $('khung').append(i); }
     for (const k in khung) khung[k].hidden = k !== m;
     $('khung').hidden = !TRANG[m]; $('don').hidden = m !== 'don'; $('tiem').hidden = m !== 'tiem'; $('mo-tiem').hidden = m === 'tiem';
     document.querySelectorAll('nav a').forEach(a => a.dataset.m === m ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));

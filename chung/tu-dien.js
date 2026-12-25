@@ -378,7 +378,7 @@ const TU_DIEN = [
   ["Trang này gửi đơn khi mở trong app chung", "Open this page in the main app to send an order"],
   ["Tem ngang 10 x 7 cm", "Landscape label 10 x 7 cm"],
   ["Tem đứng 7 x 10 cm", "Portrait label 7 x 10 cm"],
-  ["Chưa có đơn nào. Anh/chị chọn Photo, Ảnh thẻ hoặc Tem điều ở trên để đặt.", "No orders yet. Choose a service above to place one."],
+  ["Chưa có đơn tem nào. Đơn Photo và Ảnh thẻ xem ngay trong mục đó.", "No label orders yet. Photo and ID photo orders are shown in their own tabs."],
   ["Đơn của cả năm dịch vụ, cũ nhất nằm trên. Bốn đơn đầu là đơn mẫu.", "Orders from all five services, oldest first. The first four are samples."],
   ["Ghi chú", "Note"],
   ["4. Số lượng", "Quantity"],
