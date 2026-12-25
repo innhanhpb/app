@@ -34,3 +34,9 @@ button{font:inherit;font-weight:600;min-height:44px;padding:8px 14px;border-radi
 @media(max-width:480px){nav a{font-size:12.5px;padding-inline:0}nav svg{width:25px;height:25px}}
 @media(max-width:480px){header{padding:6px 10px;gap:8px}header img{height:31px}.goi{padding-right:10px;gap:6px}.goi b{font-size:16px}.goi svg{width:28px;height:28px;padding:5px}.zalo{padding:5px 10px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){.goi svg{animation:none}}
+/* Nút nổi Hướng dẫn: nằm trên hình tem nhỏ và thanh giá, cùng một chỗ ở mọi dịch vụ */
+#hd-nut{position:fixed;right:10px;bottom:250px;z-index:6;display:flex;align-items:center;gap:8px;min-height:54px;padding:5px 16px 5px 5px;border:3px solid #fff;border-radius:30px;background:#0a1a5c;color:#fff;box-shadow:0 6px 20px rgba(5,12,50,.4)}
+#hd-nut svg{width:38px;height:38px;padding:7px;border-radius:50%;background:#f26200;flex:none}#hd-nut span{line-height:1.15;text-align:left}#hd-nut b{display:block;font-size:16px}#hd-nut .en{color:#d5dcff}#hd-nut.gon{padding:5px}#hd-nut.gon span{display:none}
+#hd-hop{border:0;padding:0;border-radius:20px;background:#0a1a5c;color:#fff;width:min(440px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:hidden}#hd-hop::backdrop{background:rgba(5,10,40,.7)}#hd-hop[open]{display:flex;flex-direction:column}
+.hd-dau{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 10px 10px 16px}.hd-dau h2{font-size:18px;line-height:1.25;margin:0}.hd-dau .en{color:#d5dcff}#hd-dong{flex:none}#hd-xem{min-height:0;overflow:auto;display:flex;justify-content:center;background:#fff}#hd-xem video{display:block;width:100%;height:auto;max-height:calc(100dvh - 110px);background:#0a1a5c}#hd-xem img{display:block;width:100%;height:auto;align-self:flex-start}
+.hd-dau .en,#hd-dong .en{display:block}#hd-dong .en{color:#5b6279}
