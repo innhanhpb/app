@@ -404,7 +404,10 @@ const TU_DIEN = [
   ["In NSX và HSD", "Print dates"],
   ["Hạn sử dụng (tháng)", "Shelf life (months)"],
   ["Trên tem sẽ ghi: “NSX: In trên bao bì” và “HSD: … tháng kể từ NSX”.", "Shows the production date as printed on the package, and the shelf life in months from that date."],
-  ["Anh/chị điền hạn sử dụng từ 1 đến 60 tháng", "Please enter a shelf life of 1 to 60 months"]
+  ["Anh/chị điền hạn sử dụng từ 1 đến 60 tháng", "Please enter a shelf life of 1 to 60 months"],
+  ["Đang chuẩn bị file in", "Preparing print file"],
+  ["Đơn nhiều hình quá, anh/chị tách làm hai đơn giúp.", "Too many photos for one order. Please split it into two."],
+  ["Máy chưa tạo được file in. Anh/chị thử lại, hoặc gửi hình qua Zalo cho tiệm.", "Could not create the print file. Please try again, or send the photos to us on Zalo."]
 ];
 
 // Câu có số: [mẫu, tiếng Anh]. $1, $2 là phần số giữ nguyên.

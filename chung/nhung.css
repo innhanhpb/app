@@ -3,3 +3,5 @@
 .trong-app .dau h1{margin-top:16px;font-size:clamp(24px,6vw,36px)}
 .trong-app .dau{padding-bottom:16px}
 .trong-app .dau{display:flow-root}
+/* bản thật: bỏ nút nạp mẫu thử */
+#in-hinh-mau,#menu-mau,#menu-mau-giay{display:none!important}
