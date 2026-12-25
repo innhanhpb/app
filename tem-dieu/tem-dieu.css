@@ -52,3 +52,4 @@ footer{text-align:center;color:#ffe6bd;padding:6px 12px 120px;font-size:15px}foo
 .hai{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #hsd{padding-left:9px;padding-right:2px}
 .hai label{line-height:1.3}.hai label .en{display:block;margin:2px 0 0}
+.hai{align-items:end}@media(max-width:380px){.hai label{font-size:15px;letter-spacing:-.02em}}
