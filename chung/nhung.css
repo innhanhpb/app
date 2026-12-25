@@ -1,0 +1,5 @@
+/* Khi một dịch vụ nằm trong app chung: giấu logo, thanh tab và chân trang riêng của nó. Mở riêng thì mọi thứ như cũ. */
+.trong-app :is(.thuong-hieu,nav.tab,footer.chan-trang,#bao-thu,#nut-zalo,.thu-gia .nhom,.thu-gia table,.thu-gia label),.trong-app body>.xem-thu{display:none!important}
+.trong-app .dau h1{margin-top:16px;font-size:clamp(24px,6vw,36px)}
+.trong-app .dau{padding-bottom:16px}
+.trong-app .dau{display:flow-root}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- © 2026 Bản quyền thuộc về HKD In Nhanh Long Phước. -->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In Nhanh PB: đặt in online</title>
+<meta name="description" content="Đặt photo, ảnh thẻ và tem nhãn điều online tại tiệm In Nhanh PB, chợ mới Phước Bình. Chọn mẫu, xem giá, chuyển khoản và theo dõi đơn ngay trên điện thoại. Gọi hoặc Zalo 0364 020 184.">
+<meta property="og:title" content="In Nhanh PB: đặt in online">
+<meta property="og:description" content="Photo, ảnh thẻ, tem nhãn điều. Đặt trên điện thoại, xong tiệm báo tới lấy.">
+<meta property="og:image" content="https://innhanhpb.github.io/app/chung/logo.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="chung/logo.png">
+<link rel="stylesheet" href="chung/app.css">
+<link rel="stylesheet" href="chung/song-ngu.css">
+</head>
+<body>
+<p id="thu" hidden> <a id="mo-tiem" href="#tiem" hidden></a></p>
+<header><img src="chung/logo.png" alt="INNHANH PB, In ấn và Sáng tạo 3D" width="506" height="140"><div class="lien-he"><a class="goi" href="tel:0364020184"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.600 2.500l3.100.700 1.400 4.300-2 1.700c1 2.300 2.700 4 5 5l1.700-2 4.300 1.400.700 3.100c.200 1-.500 2.300-1.800 2.300C10.800 19.500 4.500 13.200 4.300 4.500 4.300 3.200 5.600 2.300 6.600 2.500z" fill="currentColor"/></svg><span><small>Gọi tiệm</small><b data-khong-dich>0364 020 184</b></span></a><a class="zalo" href="https://zalo.me/0364020184" target="_blank" rel="noopener" data-khong-dich aria-label="Nhắn Zalo cho tiệm">Zalo</a></div></header>
+<nav aria-label="Dịch vụ">
+<a href="#photo" data-m="photo"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="14" y="5" width="28" height="16" rx="2" fill="#fff" stroke="#0a1a5c" stroke-width="2.5"/><rect x="6" y="18" width="44" height="20" rx="5" fill="#0a1a5c"/><circle cx="43" cy="24" r="2" fill="#f26200"/><rect x="13" y="30" width="30" height="21" rx="2" fill="#fff" stroke="#0a1a5c" stroke-width="2.5"/><path d="M19 37h18M19 44h12" stroke="#f26200" stroke-width="3" stroke-linecap="round"/></svg>Photo</a>
+<a href="#anh-the" data-m="anh-the"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="12" y="5" width="32" height="44" rx="4" fill="#fff" stroke="#0a1a5c" stroke-width="2.5"/><circle cx="28" cy="21" r="7.500" fill="#f3c9a8"/><path d="M15.500 45c0-12 6-14 12.500-14s12.500 2 12.500 14z" fill="#0a1a5c"/></svg>Ảnh thẻ</a>
+<a href="#in-hinh" data-m="in-hinh"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="5" y="9" width="46" height="38" rx="5" fill="#fff" stroke="#0a1a5c" stroke-width="2.5"/><circle cx="39" cy="20" r="5" fill="#f26200"/><path d="M9 43l13-17 9 11 5-6 11 12z" fill="#0a1a5c"/></svg>In hình</a>
+<a href="#menu" data-m="menu"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="18" y="5" width="30" height="42" rx="4" fill="#0a1a5c"/><rect x="9" y="10" width="30" height="42" rx="4" fill="#fff" stroke="#0a1a5c" stroke-width="2.5"/><path d="M16 21h16" stroke="#f26200" stroke-width="4" stroke-linecap="round"/><path d="M16 30h16M16 37h16M16 44h9" stroke="#0a1a5c" stroke-width="2.5" stroke-linecap="round"/></svg>Menu</a>
+<a href="#tem-dieu" data-m="tem-dieu"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="23" fill="#c4161c" stroke="#f2b632" stroke-width="3.500"/><path d="M17 24c-3 11 6 18 15 15 7-2 10-9 8-15-2-5-8-5-9-1-1 5-5 6-8 2-2-4-5-5-6-1z" fill="#ffcf5a"/></svg>Tem điều</a>
+<a href="#don" data-m="don"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M8 18l20-11 20 11v21L28 50 8 39z" fill="#fff" stroke="#0a1a5c" stroke-width="2.5" stroke-linejoin="round"/><path d="M8 18l20 11 20-11M28 29v21" stroke="#0a1a5c" stroke-width="2.5" fill="none"/><path d="M18 12.500l20 11v8" stroke="#f26200" stroke-width="4" fill="none"/></svg>Đơn hàng<span id="so-don" hidden></span></a>
+</nav>
+<main>
+<div id="khung"></div>
+<section id="don" hidden><h1>Đơn hàng của anh/chị</h1><div id="ds-don"></div></section>
+<section id="tiem" hidden><button type="button" id="lam-lai" hidden></button><div id="cot"></div></section>
+</main>
+<p id="bao" role="status"></p>
+<script src="chung/cau-hinh.js"></script>
+<script src="chung/gia-in-hinh.js"></script>
+<script src="tem-dieu/gia-tem.js"></script>
+<script src="chung/loi-chung.js"></script>
+<script src="chung/app.js"></script>
+<script src="chung/tu-dien.js"></script>
+<script src="chung/song-ngu.js"></script>
+</body>
+</html>

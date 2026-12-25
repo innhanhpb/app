@@ -1,0 +1,14 @@
+/* Kiểu chữ tiếng Anh, theo đúng trang Photo đang chạy */
+.en{font-style:normal;font-weight:400;font-size:.84em;color:var(--phu,#5b6279);letter-spacing:0;text-transform:none;margin-inline:5px}
+:is(button,.tai-anh,.dau,.dong-tt,.duong-di,.cac-buoc,.radio,.nhom [role=radiogroup] label,.o-mau,.o-ao,.the,.ten-buoc,.loi-buoc,.meo-dung,h1,nav a,figcaption,.nho,summary,.noi,.bao,.loi,.tt-don,.chan-trang,.chu-y-in p,th,td,.trong,.xem-thu,.lech,.ti-le) .en{display:block;margin-inline:0;line-height:1.28}
+.dau .en{color:#b9c4ee}button.chinh .en,.nut-chon .en,.nut-ghep .en{color:#ffe7d6}.loi .en{color:inherit}
+#thu .en{color:#4a4000}#tiem-dong .the:nth-child(n+3){grid-column:1/-1}@media(min-width:800px){#tiem-dong{grid-template-columns:1.35fr 1fr 1.35fr!important}#tiem-dong .the:nth-child(n+3){grid-column:auto}}
+/* Nút xem bảng giá, dùng chung cho Photo, In hình và Menu */
+.nut-gia{margin-top:16px}
+.nut-gia>summary{list-style:none;position:relative;min-height:48px;padding:10px 40px;border:1px solid #c3c9da;border-radius:12px;background:#fff;color:var(--dam);font-size:16px;font-weight:600;line-height:1.3;text-align:center;cursor:pointer}
+.nut-gia>summary:hover{border-color:var(--dam)}
+.nut-gia>summary::-webkit-details-marker{display:none}
+.nut-gia>summary:after{content:"";position:absolute;right:18px;top:calc(50% - 8px);width:9px;height:9px;border:solid var(--cam);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.nut-gia[open]>summary{border-color:var(--dam);background:var(--nhat)}
+.nut-gia[open]>summary:after{transform:translateY(5px) rotate(225deg)}
+.nut-gia>div{margin:12px 0 0;padding:0;border:0}

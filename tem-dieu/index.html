@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!-- © 2026 Bản quyền thuộc về HKD In Nhanh Long Phước. -->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tem nhãn điều, INNHANH PB</title>
+<link rel="stylesheet" href="../chung/song-ngu.css">
+<link rel="stylesheet" href="tem-dieu.css">
+</head>
+<body>
+<div class="canh-hoa" aria-hidden="true"></div>
+<header class="tet">
+  <svg class="long-den trai" viewBox="0 0 60 130" aria-hidden="true"><use href="#den"/></svg>
+  <svg class="long-den trai nho" viewBox="0 0 60 130" aria-hidden="true"><use href="#den"/></svg>
+  <div><p class="xuan">Xuân Đinh Mùi 2027</p><h1>TEM NHÃN ĐIỀU</h1><p>Chọn mẫu, điền tên của mình, xem ngay trên nắp hộp</p></div>
+  <svg class="long-den phai nho" viewBox="0 0 60 130" aria-hidden="true"><use href="#den"/></svg>
+  <svg class="long-den phai" viewBox="0 0 60 130" aria-hidden="true"><use href="#den"/></svg>
+</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="do" x1="0" x2="1"><stop offset="0" stop-color="#a80d12"/><stop offset=".5" stop-color="#ef3b2c"/><stop offset="1" stop-color="#a80d12"/></linearGradient>
+  <g id="den"><path d="M30 0v24" stroke="#ffd56b" stroke-width="2"/><rect x="19" y="22" width="22" height="7" rx="2" fill="#ffcf5a"/><ellipse cx="30" cy="51" rx="27" ry="23" fill="url(#do)"/><path d="M30 28v46M17 31c-9 12-9 28 0 40M43 31c9 12 9 28 0 40" stroke="#ffcf5a" stroke-width="1.500" fill="none"/><rect x="19" y="73" width="22" height="7" rx="2" fill="#ffcf5a"/><path d="M30 80v10M24 90h12M25 90v30M30 90v36M35 90v30" stroke="#ffcf5a" stroke-width="2.500" stroke-linecap="round"/></g>
+  <g id="mai"><g fill="#ffd21f" stroke="#e8a400" stroke-width=".6"><circle cx="0" cy="-7" r="5.500"/><circle cx="6.700" cy="-2.200" r="5.500"/><circle cx="4.100" cy="5.700" r="5.500"/><circle cx="-4.100" cy="5.700" r="5.500"/><circle cx="-6.700" cy="-2.200" r="5.500"/></g><circle r="3" fill="#d9541e"/></g>
+</defs></svg>
+
+<div class="hai-cot">
+<section class="xem" aria-label="Xem trước">
+  <div class="khung-xem"><canvas id="ve" role="img" aria-label="Hình xem trước tem"></canvas></div>
+  <div class="kieu-xem" id="kieu-xem"><button type="button" data-x="hop" aria-pressed="true">Trên nắp hộp</button><button type="button" data-x="tem" aria-pressed="false">Chỉ xem tem</button></div>
+  <p id="ty-le"></p>
+</section>
+
+<button type="button" id="nho" class="nho-noi" aria-label="Xem hình lớn" hidden><canvas width="240" height="240"></canvas></button>
+<form id="don-tem" novalidate>
+  <fieldset><legend>1. Kiểu tem</legend>
+    <div class="ba" id="kieu">
+      <button type="button" data-k="tron" aria-pressed="true"><svg viewBox="0 0 60 44" aria-hidden="true"><circle cx="30" cy="22" r="19"/></svg><b>Tem tròn</b><span>8 đến 12 cm</span></button>
+      <button type="button" data-k="ngang" aria-pressed="false"><svg viewBox="0 0 60 44" aria-hidden="true"><rect x="5" y="5" width="50" height="35" rx="4"/></svg><b>Tem ngang</b><span data-khong-dich>10 x 7 cm</span></button>
+      <button type="button" data-k="dung" aria-pressed="false"><svg viewBox="0 0 60 44" aria-hidden="true"><rect x="15" y="1" width="30" height="42" rx="4"/></svg><b>Tem đứng</b><span data-khong-dich>7 x 10 cm</span></button>
+    </div>
+    <div id="o-co"><p class="nhan" id="nhan-co">Đường kính tem (cm)</p><div class="co" id="co" role="group" aria-labelledby="nhan-co"></div></div>
+    <p id="tem-to" class="tem-to" aria-live="polite"></p>
+  </fieldset>
+  <fieldset><legend>2. Mẫu tem</legend><div id="mau" class="mau" role="group" aria-label="Mẫu tem"></div></fieldset>
+  <fieldset><legend>3. Chữ trên tem</legend>
+    <label for="t-ten">Tên thương hiệu</label><input id="t-ten" maxlength="26" autocomplete="off" placeholder="Gia Hưng">
+    <p class="nhan" id="nhan-vi">Loại điều</p><div class="vi" id="vi" role="group" aria-labelledby="nhan-vi"></div>
+    <label for="t-tp">Thành phần</label><textarea id="t-tp" rows="2" maxlength="110"></textarea><p class="goi-y">Chữ gợi ý theo loại điều. Anh/chị sửa lại cho đúng công thức của mình.</p>
+    <label for="t-dc">Địa chỉ</label><input id="t-dc" maxlength="110" autocomplete="off" placeholder="Số nhà, đường, phường xã, tỉnh">
+    <label for="t-dt">Số điện thoại</label><input id="t-dt" maxlength="30" inputmode="tel" autocomplete="off" placeholder="0900 000 000">
+    <p class="nhan" id="nhan-nsx">Ô trống trên tem</p>
+    <div class="hai" id="nsx" role="group" aria-labelledby="nhan-nsx"><button type="button" data-o="trong" aria-pressed="true">Để trống</button><button type="button" data-o="in" aria-pressed="false">In NSX và HSD</button></div>
+    <div id="o-hsd" hidden><label for="hsd">Hạn sử dụng (tháng)</label><input id="hsd" type="number" min="1" max="60" step="1" inputmode="numeric" placeholder="6"><p class="goi-y">Trên tem sẽ ghi: “NSX: In trên bao bì” và “HSD: … tháng kể từ NSX”.</p></div>
+  </fieldset>
+  <fieldset><legend>4. Số lượng</legend>
+    <label for="so-to">Số tờ A3</label>
+    <div class="dem"><button type="button" data-b="-5" aria-label="Bớt 5 tờ">−</button><input id="so-to" type="number" min="5" max="5000" step="5" value="10" inputmode="numeric"><button type="button" data-b="5" aria-label="Thêm 5 tờ">+</button></div>
+    <div class="nhanh" id="nhanh" data-khong-dich></div>
+    <p id="tong-tem" class="tong-tem" aria-live="polite"></p>
+    <p class="goi-y">Đặt từ 5 tờ, mỗi lần thêm 5 tờ.</p>
+    <details class="nut-gia"><summary>Xem bảng giá</summary><div><p>Giá tính theo tờ A3, đặt càng nhiều tờ giá mỗi tờ càng giảm.</p><table><thead><tr><th>Số tờ A3</th><th>Giá mỗi tờ</th></tr></thead><tbody id="bang-gia"></tbody></table></div></details>
+  </fieldset>
+  <fieldset><legend>5. Người đặt</legend>
+    <label for="ho-ten">Tên người đặt</label><input id="ho-ten" maxlength="80" autocomplete="name">
+    <label for="sdt">Số điện thoại người đặt</label><input id="sdt" maxlength="14" inputmode="tel" autocomplete="tel">
+    <label class="tich"><input type="checkbox" id="dong-y"><span>Tôi đã đọc kỹ chữ trên tem, đúng tên, địa chỉ và số điện thoại</span></label>
+  </fieldset>
+</form>
+</div>
+<footer>Quản lý và kỹ thuật: Hiếu</footer>
+<div class="day-tong"><p id="loi" role="alert"></p><div><span><small id="d-to"></small><b id="d-tien" aria-live="polite" data-khong-dich></b></span><button type="submit" form="don-tem" class="dat">Đặt in tem</button></div></div>
+<script src="gia-tem.js"></script>
+<script src="mau.js"></script>
+<script src="tem-dieu.js"></script>
+<script src="../chung/noi.js"></script>
+<script src="../chung/tu-dien.js"></script>
+<script src="../chung/song-ngu.js"></script>
+</body>
+</html>
