@@ -3,7 +3,7 @@
 {
   const $ = i => document.getElementById(i), KHO = { tron: [1300, 1300], ngang: [1560, 1110], dung: [1110, 1560] };
   const VI = { 'Rang muối': ['Rang Muối', 'Hạt điều, muối'], 'Tỏi ớt': ['Tỏi Ớt', 'Hạt điều, tỏi, ớt, muối'], 'Kẹo điều': ['Kẹo Điều', 'Hạt điều, đường, mạch nha, mè'] };
-  const CO = [8, 8.5, 9, 10, 11, 12], NAP = 14, so = n => String(n).replace('.', ',');
+  const CO = [8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12], NAP = 14, so = n => String(n).replace('.', ',');
   const T = { kieu: 'tron', co: 10, mau: 2, vi: 'Rang muối', xem: 'hop', to: 10, nsx: 'bao' };
   const hinh = {}, tai = s => hinh[s] ||= new Promise((r, x) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => { delete hinh[s]; x(new Error(s)); }; i.src = s; });
   const F = { ten: s => `800 ${s}px Ten,Tenv,serif`, tenpf: s => `800 ${s}px Pf,Pfv,serif`, vi: s => `italic 700 ${s}px Lr,Lrv,serif`, vipf: s => `italic 900 ${s}px Pf,Pfv,serif`, lb: s => `400 ${s}px Lb,Lbv,cursive`, dam: s => `800 ${s}px BVN,BVNv,sans-serif`, thuong: s => `600 ${s}px BVN,BVNv,sans-serif` };
