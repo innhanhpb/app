@@ -30,9 +30,9 @@
   /* Khách xem đơn */
   const LOI = { 'cho-tien': 'Chờ thanh toán', 'cho-in': 'Đã nhận tiền, đang chuyển máy in', 'dang-in': 'Đang in', 'xu-ly': 'In xong, tiệm đang làm tiếp', 'cho-lay': 'Xong rồi, mời anh/chị tới lấy', 'da-giao': 'Đã giao', 'can-ho-tro': 'Tiệm đang kiểm tra đơn này', huy: 'Đã hủy' };
   function veDon() {
-    const cua = (f['cua-toi'] ? JSON.parse(f['cua-toi']) : []).map(ma => docDonC(kho, ma)).filter(Boolean).reverse();
+    const cua = (f['cua-toi'] ? JSON.parse(f['cua-toi']) : []).map(ma => docDonC(kho, ma)).filter(p => p && p.trangThai !== 'huy').reverse();
     $('so-don').textContent = cua.filter(p => !['da-giao', 'huy'].includes(p.trangThai)).length; $('so-don').hidden = $('so-don').textContent === '0';
-    if (!cua.length) return $('ds-don').replaceChildren(el('p', 'trong', 'Chưa có đơn tem nào. Đơn Photo và Ảnh thẻ xem ngay trong mục đó.'));
+    if (!cua.length) return $('ds-don').replaceChildren(el('p', 'trong', 'Chưa có đơn nào. Đơn Photo và Ảnh thẻ xem ngay trong mục đó.'));
     $('ds-don').replaceChildren(...cua.map(p => {
       const a = el('article', 'the' + (['cho-lay', 'da-giao'].includes(p.trangThai) ? ' xong' : '')), h = el('h2'), con = p.sauIn.filter(x => !x.xongLuc).map(x => x.ten.toLowerCase());
       h.append(el('span', '', `${DICH_VU[p.dv].ten} ${p.ma}`), el('span', '', tien(p.soTien)));
@@ -45,8 +45,19 @@
         const buoc = [[p.soTien ? 'Trả tiền' : 'Nhận đơn', 'cho-tien'], ['In', 'cho-in', 'dang-in'], ...(p.sauIn.length ? [[p.sauIn[0].ten.split(',')[0], 'xu-ly']] : []), ['Tới lấy', 'cho-lay', 'da-giao']], i = buoc.findIndex(b => b.includes(p.trangThai)), ol = el('ol', 'buoc');
         ol.append(...buoc.map((b, j) => el('li', j < i || p.trangThai === 'da-giao' ? 'roi' : j === i ? 'dang' : '', b[0]))); a.append(ol);
       }
+      if (p.trangThai === 'cho-tien') a.append(oHuy(p));
       return a;
     }));
+  }
+  /* Khách hủy đơn chưa trả tiền. Hỏi lại một lần. Lỡ chuyển khoản sau khi hủy thì máy chủ vẫn nhận tiền và in, đơn tự hiện lại (xem hoiDon). */
+  let dangHuy = '';
+  function oHuy(p) {
+    const o = el('div', 'huy'), nutHuy = (chu, c, viec) => { const b = el('button', c, chu); b.type = 'button'; b.onclick = viec; return b; };
+    if (dangHuy !== p.ma) { o.append(nutHuy('Hủy đơn', '', () => { dangHuy = p.ma; veDon(); })); return o; }
+    o.classList.add('hoi'); o.setAttribute('role', 'group');
+    o.append(el('p', '', 'Hủy đơn này? Đã chuyển khoản rồi thì đừng hủy.'), nutHuy('Giữ lại đơn', 'chinh', () => { dangHuy = ''; veDon(); }),
+      nutHuy('Đồng ý hủy', '', () => { dangHuy = ''; const q = docDonC(kho, p.ma); if (q?.trangThai === 'cho-tien') { q.trangThai = 'huy'; q.khachHuy = Date.now(); luuC_(kho, q); bao('Đã hủy đơn'); } veHet(); }));
+    return o;
   }
 
   /* Màn hình tiệm */
@@ -122,15 +133,16 @@
     if (!docDonC(kho, o.ma)) themThu({ ma: o.ma, ten: gonC_(o.ten, 80), sdt: gonC_(o.sdt, 20), tomTat: String(o.tomTat || '').slice(0, 1200), soTien: +o.soTien, sauIn: o.sauIn });
     nhoDon(o); location.hash = 'don'; veHet(); hoiDon();
   }
-  let dangHoi = false;
+  let dangHoi = false, luotHoi = 0;
   async function hoiDon() {
-    if (!THAT || dangHoi || document.hidden) return; dangHoi = true;
+    if (!THAT || dangHoi || document.hidden) return; dangHoi = true; luotHoi++;
     try {
       for (const ma of JSON.parse(f['cua-toi'] || '[]')) {
-        const p = docDonC(kho, ma); if (!p || ['da-giao', 'huy'].includes(p.trangThai)) continue;
+        const p = docDonC(kho, ma); if (!p || p.trangThai === 'da-giao') continue;
+        if (p.trangThai === 'huy' && (!p.khachHuy || Date.now() - p.khachHuy > 864e5 || luotHoi % 10 !== 1)) continue; // đơn vừa hủy: thỉnh thoảng xem tiền có về không
         try {
           const j = await (await fetch(`${API_CHUNG}?hd=trangThai&ma=${ma}`)).json();
-          if (LOI[j.trangThai] && j.trangThai !== p.trangThai) { p.trangThai = j.trangThai; if (j.trangThai !== 'xu-ly' && j.trangThai !== 'cho-tien') p.sauIn.forEach(x => { x.xongLuc = ['cho-lay', 'da-giao'].includes(j.trangThai) ? '1' : null; }); luuC_(kho, p); veDon(); }
+          if (LOI[j.trangThai] && j.trangThai !== p.trangThai && !(p.trangThai === 'huy' && j.trangThai === 'cho-tien')) { p.trangThai = j.trangThai; if (j.trangThai !== 'xu-ly' && j.trangThai !== 'cho-tien') p.sauIn.forEach(x => { x.xongLuc = ['cho-lay', 'da-giao'].includes(j.trangThai) ? '1' : null; }); luuC_(kho, p); veDon(); }
         } catch { } // mạng chập chờn thì lần sau hỏi lại
       }
     } finally { dangHoi = false; }
