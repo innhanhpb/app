@@ -11,7 +11,7 @@
   let hen; const theo = () => { nut.hidden = !BAI[muc()]; nut.classList.remove('gon'); clearTimeout(hen); hen = setTimeout(() => nut.classList.add('gon'), 6000); }; // mở mục mới thì hiện chữ 6 giây rồi thu nhỏ
   nut.onclick = () => {
     const m = muc(), b = BAI[m]; if (!b) return; hop.querySelector('#hd-ten').textContent = b[0];
-    let e; if (b[1] === 'video') { e = document.createElement('video'); e.controls = e.playsInline = e.autoplay = true; e.poster = `huong-dan/${m}.jpg`; e.src = `huong-dan/${m}.mp4`; } else { e = new Image(); e.alt = 'Năm bước làm ảnh thẻ trên điện thoại'; e.src = `huong-dan/${m}.webp`; }
+    let e; if (b[1] === 'video') { e = document.createElement('video'); e.controls = e.playsInline = e.autoplay = true; e.poster = `huong-dan/${m}.jpg`; e.src = `huong-dan/${m}.mp4?v=2`; } else { e = new Image(); e.alt = 'Năm bước làm ảnh thẻ trên điện thoại'; e.src = `huong-dan/${m}.webp`; }
     xem.replaceChildren(e); hop.showModal();
   };
   hop.querySelector('#hd-dong').onclick = () => hop.close();
