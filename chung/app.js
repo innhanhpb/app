@@ -42,14 +42,14 @@
         c.append(q, el('p', '', 'Quét mã để chuyển khoản, số tiền và nội dung đã điền sẵn'), nd); a.append(c);
       } else if (p.trangThai === 'cho-tien') a.append(el('p', '', `Mã QR đúng số tiền sẽ hiện ở đây khi chạy thật. Nội dung chuyển khoản: SEVQR ${p.ma}`));
       if (!['huy', 'can-ho-tro'].includes(p.trangThai)) {
-        const buoc = [[p.soTien ? 'Trả tiền' : 'Nhận đơn', 'cho-tien'], ['In', 'cho-in', 'dang-in'], ...(p.sauIn.length ? [[p.sauIn[0].ten.split(',')[0], 'xu-ly']] : []), ['Tới lấy', 'cho-lay', 'da-giao']], i = buoc.findIndex(b => b.includes(p.trangThai)), ol = el('ol', 'buoc');
+        const buoc = [[p.soTien ? 'Thanh toán' : 'Nhận đơn', 'cho-tien'], ['In', 'cho-in', 'dang-in'], ...(p.sauIn.length ? [[p.sauIn[0].ten.split(',')[0], 'xu-ly']] : []), ['Tới lấy', 'cho-lay', 'da-giao']], i = buoc.findIndex(b => b.includes(p.trangThai)), ol = el('ol', 'buoc');
         ol.append(...buoc.map((b, j) => el('li', j < i || p.trangThai === 'da-giao' ? 'roi' : j === i ? 'dang' : '', b[0]))); a.append(ol);
       }
       if (p.trangThai === 'cho-tien') a.append(oHuy(p));
       return a;
     }));
   }
-  /* Khách hủy đơn chưa trả tiền. Hỏi lại một lần. Lỡ chuyển khoản sau khi hủy thì máy chủ vẫn nhận tiền và in, đơn tự hiện lại (xem hoiDon). */
+  /* Khách hủy đơn chưa thanh toán. Hỏi lại một lần. Lỡ chuyển khoản sau khi hủy thì máy chủ vẫn nhận tiền và in, đơn tự hiện lại (xem hoiDon). */
   let dangHuy = '';
   function oHuy(p) {
     const o = el('div', 'huy'), nutHuy = (chu, c, viec) => { const b = el('button', c, chu); b.type = 'button'; b.onclick = viec; return b; };
@@ -65,7 +65,7 @@
   const nut = (chu, viec, chinh = 1) => { const b = el('button', chinh ? 'chinh' : '', chu); b.type = 'button'; b.onclick = () => { try { viec(); } catch (e) { bao(e.message); } veHet(); }; return b; };
   function nutCua(p) {
     const s = p.trangThai, ma = p.ma;
-    if (s === 'cho-tien') return [nut('Giả tiền chuyển khoản về', () => traTien_(kho, p, { cach: 'ck', soTien: p.soTien, gd: 'THU' }, 'thu')), nut('Khách trả tiền mặt', () => nhanTienMatChung(ma, kho, 'tiem'), 0)];
+    if (s === 'cho-tien') return [nut('Giả tiền chuyển khoản về', () => traTien_(kho, p, { cach: 'ck', soTien: p.soTien, gd: 'THU' }, 'thu')), nut('Khách thanh toán mặt', () => nhanTienMatChung(ma, kho, 'tiem'), 0)];
     if (s === 'cho-in') return [nut('Giả máy bắt đầu in', () => nhanKetQuaIn(ma, { tt: 'da-gui' }, kho))];
     if (s === 'dang-in') return [nut('Giả máy in xong', () => nhanKetQuaIn(ma, { tt: 'da-in' }, kho)), nut('Giả máy lỗi', () => nhanKetQuaIn(ma, { tt: 'khong-chac', note: 'Mất điện giữa lúc in, đếm lại giấy' }, kho), 0)];
     if (s === 'can-ho-tro') return [nut('Đã in đủ, làm tiếp', () => tiemBaoDaIn(ma, kho, 'tiem'))];

@@ -1,4 +1,4 @@
-/* Khối trả tiền trên điện thoại, dùng chung cho app và các trang nhúng */
+/* Khối thanh toán trên điện thoại, dùng chung cho app và các trang nhúng */
 .tra-tien{display:none}
 @media (pointer:coarse){
 .tra-tien{display:block;max-width:440px;margin:14px auto 18px;padding:16px;border-radius:18px;background:#eef1fb;color:#1d2440;text-align:left;font-size:16px;line-height:1.45}

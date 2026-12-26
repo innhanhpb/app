@@ -1,4 +1,4 @@
-/* Trả tiền ngay trên điện thoại: mở app ngân hàng, lưu mã QR, chép số tài khoản và nội dung.
+/* Thanh toán ngay trên điện thoại: mở app ngân hàng, lưu mã QR, chép số tài khoản và nội dung.
  * Tự gắn dưới mọi mã QR chuyển khoản trên trang (Photo, Ảnh thẻ, Đơn hàng). Máy tính thì không hiện, khách quét bằng điện thoại như cũ.
  * Ngân hàng tự điền: theo danh sách của VietQR ngày 25/12/2026 (api.vietqr.io/v2/ios-app-deeplinks, android-app-deeplinks). */
 {
@@ -36,9 +36,9 @@
     };
     const chep = (vi, en, chu) => { const b = el('button', '', vi, en); b.type = 'button'; b.onclick = async () => { try { await navigator.clipboard.writeText(chu); noi('Đã chép: ' + chu, 'Copied'); } catch { noi('Giữ tay vào dòng này để chép: ' + chu, 'Press and hold to copy'); } }; return b; };
     const hai = el('div', 'tt-hai'); hai.append(chep('Chép số tài khoản', 'Copy account', tk), chep('Chép nội dung', 'Copy note', nd));
-    g.append(el('h3', '', 'Trả tiền ngay trên máy này', 'Pay on this phone'), el('p', '', 'Bấm ngân hàng của anh/chị, app mở ra với số tiền và nội dung điền sẵn.', 'Tap your bank, details are filled in.'), dayNut(DIEN_SAN),
+    g.append(el('h3', '', 'Thanh toán ngay trên máy này', 'Pay on this phone'), el('p', '', 'Bấm ngân hàng của anh/chị, app mở ra với số tiền và nội dung điền sẵn.', 'Tap your bank, details are filled in.'), dayNut(DIEN_SAN),
       el('h3', '', 'Ngân hàng khác', 'Other banks'), el('p', '', 'Lưu mã QR trước, rồi mở app ngân hàng, chọn quét QR và lấy ảnh vừa lưu.', 'Save the QR, then scan it from your photos.'), luu, bao, dayNut(CHI_MO), hai,
-      el('p', 'tt-nho', 'Trả xong anh/chị quay lại trang này, đơn tự báo đã nhận tiền. Giữ nguyên nội dung chuyển khoản.', 'Come back here after paying. Please keep the transfer note unchanged.'));
+      el('p', 'tt-nho', 'Thanh toán xong anh/chị quay lại trang này, đơn tự báo đã nhận tiền. Giữ nguyên nội dung chuyển khoản.', 'Come back here after paying. Please keep the transfer note unchanged.'));
     kho.set(k, g); return g;
   };
 

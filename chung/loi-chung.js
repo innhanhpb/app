@@ -4,7 +4,7 @@
  *
  * Đường đi của MỌI đơn:
  *   cho-tien -> cho-in -> dang-in -> xu-ly (ép, đóng quyển...) -> cho-lay -> da-giao
- *   Rẽ ngang: can-ho-tro (người phải xem), huy (chỉ khi chưa trả tiền)
+ *   Rẽ ngang: can-ho-tro (người phải xem), huy (chỉ khi chưa thanh toán)
  * Khách chỉ được mời tới lấy ở bước cho-lay. In xong mà còn ép hay đóng quyển thì CHƯA mời.
  *
  * Thư mục Drive "innhanhPB don hang/":
@@ -182,7 +182,7 @@ function giaoHang(ma, kho, ai) {
 }
 function huyDon(ma, kho, ai) {
   var p = canDon_(kho, ma);
-  if (p.trangThai !== 'cho-tien' || p.tra) throw loiC_('daTra', 'Đơn đã trả tiền, tiệm xử lý trực tiếp với khách');
+  if (p.trangThai !== 'cho-tien' || p.tra) throw loiC_('daTra', 'Đơn đã thanh toán, tiệm xử lý trực tiếp với khách');
   doiC_(kho, p, 'huy', 'Hủy đơn', ai || 'tiem');
   return { trangThai: p.trangThai };
 }
@@ -214,7 +214,7 @@ function tuPhieuCu(dv, p, kq, vh) {
   ra.trangThai = vh.giaoLuc ? 'da-giao' : tt === 'cho-tien' ? 'cho-tien' : k === 'da-in' ? (conViec_(ra) ? 'xu-ly' : 'cho-lay') : k === 'da-gui' ? 'dang-in' : k === 'can-ho-tro' || k === 'khong-chac' ? 'can-ho-tro' : 'cho-in';
   return ra;
 }
-// Sang đúng các ô của trang "Báo cáo đơn hàng". Đơn đã trả trước nhưng chưa giao vẫn phải nằm ở "Chờ giao hàng".
+// Sang đúng các ô của trang "Báo cáo đơn hàng". Đơn đã thanh toán trước nhưng chưa giao vẫn phải nằm ở "Chờ giao hàng".
 function sangBaoCao(p) {
   var ms = function (s) { return s ? new Date(s).getTime() : null; }, moc = function (tt) { var x = (p.nhatKy || []).filter(function (n) { return n.tt === tt; })[0]; return x ? ms(x.luc) : null; };
   var daIn = ['xu-ly', 'cho-lay', 'da-giao'].indexOf(p.trangThai) >= 0, het = p.trangThai === 'da-giao';
@@ -224,7 +224,7 @@ function sangBaoCao(p) {
     cachTra: p.tra ? p.tra.cach : null, paidAt: p.tra ? ms(p.tra.luc) : null, pickedAt: het ? moc('da-giao') || Date.now() : null };
 }
 
-// Mỗi ngày: xóa đơn đã xong hoặc bỏ dở quá 7 ngày. Đơn đã trả tiền mà chưa giao thì giữ, không xóa.
+// Mỗi ngày: xóa đơn đã xong hoặc bỏ dở quá 7 ngày. Đơn đã thanh toán mà chưa giao thì giữ, không xóa.
 function donCuChung(kho) {
   var moc = kho.bayGio().getTime() - CH_CHUNG.giuNgay * 864e5;
   return dsDon(kho).filter(function (p) {
