@@ -18,3 +18,13 @@
 html{touch-action:manipulation}
 @media (pointer:coarse){input:not([type=checkbox],[type=radio],[type=file]),select,textarea{font-size:max(16px,1em)}}
 .dang-tra #hd-nut{display:none}
+
+/* Ô mã dùng thử trên mã QR (ma-thu.js), hiện cả trên máy tính */
+.ma-thu-chung{max-width:440px;margin:12px auto;padding:0 16px;border:1.5px dashed #b9c4ea;border-radius:14px;background:#fff;color:#1d2440;text-align:left;font-size:16px;line-height:1.4}
+.ma-thu-chung summary{padding:12px 0;min-height:24px;font-weight:700;color:#0a1a5c;cursor:pointer}.ma-thu-chung .en{font-style:normal;font-weight:400;font-size:14px;color:#5b6279}
+.ma-thu-chung form{display:flex;gap:8px;margin:0 0 12px}.ma-thu-chung input{flex:1;min-width:0;min-height:48px;margin:0;padding:0 12px;border:1.5px solid #b9c4ea;border-radius:12px;background:#fff;color:#0a1a5c;font:inherit;font-weight:700;text-transform:uppercase;box-sizing:border-box}
+.ma-thu-chung button{flex:none;width:auto;min-height:48px;margin:0;padding:4px 18px;border:0;border-radius:12px;background:#0a1a5c;color:#fff;font:inherit;font-weight:700;line-height:1.2;cursor:pointer}.ma-thu-chung button .en{display:block;font-size:13px;color:inherit}.ma-thu-chung button:disabled{opacity:.6}
+.ma-thu-chung .mt-bao{margin:0 0 12px;font-size:16px;font-weight:600;color:#14663a}.ma-thu-chung .mt-bao .en{display:block}.ma-thu-chung .mt-bao:empty{display:none}.ma-thu-chung .mt-bao.loi-ma{color:#b3261e}
+.da-tra .ma-thu-chung:not(.duoc){display:none}
+/* nhận mã rồi thì cất mã QR đi để khách khỏi chuyển khoản nhầm */
+.ck .ma-thu-chung.duoc~*,.ma-thu-chung.duoc~:is(.o-qr,.o-qr+p,.tra-tien){display:none!important}

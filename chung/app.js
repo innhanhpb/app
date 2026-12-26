@@ -96,7 +96,7 @@
   // Photo và Ảnh thẻ là trang riêng đang chạy: nạp thêm phần nhìn chung vào khung. Hỏng thì trang đó vẫn dùng được như cũ.
   const ghep = i => { try { const d = i.contentDocument, dich = !d.querySelector('.en'), goc = new URL('chung/', location.href).href;
     for (const c of ['nhung.css', 'tra-tien.css', ...(dich ? ['song-ngu.css'] : [])]) { const l = d.createElement('link'); l.rel = 'stylesheet'; l.href = goc + c; d.head.append(l); }
-    for (const c of ['ghep.js', ...(dich ? ['tu-dien.js', 'song-ngu.js'] : []), 'qrcode.js', 'tra-tien.js']) { const x = d.createElement('script'); x.src = goc + c; x.async = false; d.body.append(x); } } catch { } };
+    for (const c of ['ghep.js', ...(dich ? ['tu-dien.js', 'song-ngu.js'] : []), 'qrcode.js', 'tra-tien.js', 'ma-thu.js']) { const x = d.createElement('script'); x.src = goc + c; x.async = false; d.body.append(x); } } catch { } };
   function mo() {
     let m = location.hash.slice(1); if (!TRANG[m] && m !== 'don' && (THAT || m !== 'tiem')) m = 'photo';
     if (TRANG[m] && !khung[m]) { const i = khung[m] = el('iframe'); i.title = document.querySelector(`[data-m="${m}"]`).textContent.trim(); i.src = TRANG[m]; if (THAT && /^https:/.test(TRANG[m])) i.onload = () => ghep(i); $('khung').append(i); }
@@ -147,6 +147,7 @@
       }
     } finally { dangHoi = false; }
   }
+  addEventListener('ma-thu-xong', () => { setTimeout(hoiDon, 2500); }); // chừa vài giây cho khách đọc câu báo đã nhận mã
   if (THAT) { setInterval(hoiDon, 6000); document.addEventListener('visibilitychange', hoiDon); hoiDon(); }
   mo();
 }
