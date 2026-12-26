@@ -1,0 +1,20 @@
+/* Khối trả tiền trên điện thoại, dùng chung cho app và các trang nhúng */
+.tra-tien{display:none}
+@media (pointer:coarse){
+.tra-tien{display:block;max-width:440px;margin:14px auto 18px;padding:16px;border-radius:18px;background:#eef1fb;color:#1d2440;text-align:left;font-size:16px;line-height:1.45}
+.da-tra .tra-tien{display:none}
+.tra-tien h3{margin:0;font-size:19px;line-height:1.3;font-weight:800;color:#0a1a5c}.tra-tien .tt-nh+h3{margin-top:20px;padding-top:16px;border-top:1px solid #ccd4ee}
+.tra-tien p{margin:4px 0 10px;font-size:16px;color:inherit}.tra-tien :is(h3,p) .en{display:block;font-style:normal;font-weight:400;font-size:14px;color:#5b6279}
+.tra-tien .tt-nh{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
+.tra-tien .tt-nh a{display:grid;place-items:center;min-height:50px;padding:4px;border:1.5px solid #b9c4ea;border-radius:12px;background:#fff;color:#0a1a5c;font-weight:700;font-size:15px;text-align:center;text-decoration:none}
+.tra-tien .tt-nh a:active{background:#dfe6ff}
+.tra-tien button{width:100%;min-height:50px;margin:0;padding:6px 10px;border:1.5px solid #b9c4ea;border-radius:12px;background:#fff;color:#0a1a5c;font:inherit;font-weight:700;line-height:1.25;cursor:pointer}
+.tra-tien button .en{display:block;margin:0;font-style:normal;font-weight:400;font-size:13px;color:inherit;opacity:.85}
+.tra-tien .tt-luu{background:#d95300;border-color:#d95300;color:#fff;font-size:17px}
+.tra-tien .tt-bao{margin:10px 0;padding:10px 12px;border-radius:10px;background:#fff;font-weight:600;user-select:text;-webkit-user-select:text;overflow-wrap:anywhere}.tra-tien .tt-bao:empty{display:block;padding:0;margin:5px 0;background:none}
+.tra-tien .tt-hai{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}.tra-tien .tt-nho{margin:14px 0 0;font-size:15px}
+}
+/* iPhone tự phóng to trang khi ô nhập nhỏ hơn 16px, làm lệch mép */
+html{touch-action:manipulation}
+@media (pointer:coarse){input:not([type=checkbox],[type=radio],[type=file]),select,textarea{font-size:max(16px,1em)}}
+.dang-tra #hd-nut{display:none}
