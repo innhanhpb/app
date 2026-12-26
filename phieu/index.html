@@ -117,6 +117,7 @@ $('phieu').addEventListener('submit', async e => {
   loiO('soLuong', /\d/.test($('soLuong').value) ? '' : 'Anh/chị ghi số lượng, ví dụ 200 tem');
   const sai = $('phieu').querySelector('[aria-invalid=true]'); if (sai) return sai.focus();
   const nut = $('gui'); if (nut.disabled) return;
+  const chuNut = nut.innerHTML; nut.innerHTML = 'Đang gửi, chờ vài giây<span class="en">Sending, please wait</span>';
   nut.disabled = true; $('l-gui').textContent = '';
   try {
     const j = await goi({ ma, o: Object.fromEntries(O.map(k => [k, $(k).value])) });
@@ -125,7 +126,7 @@ $('phieu').addEventListener('submit', async e => {
     else if (j.loi === 'noiDung' || j.loi === 'soLuong') loiO(j.loi, j.chu);
     else throw 0;
   } catch { $('l-gui').textContent = 'Chưa gửi được. Anh/chị bấm lại, hoặc nhắn OK trên Zalo cho tiệm.'; }
-  nut.disabled = false;
+  nut.innerHTML = chuNut; nut.disabled = false;
 });
 addEventListener('hashchange', () => location.reload());
 mo();
