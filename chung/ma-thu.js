@@ -29,6 +29,10 @@
       } catch { noi('Mạng yếu, chưa gửi được mã. Anh/chị bấm lại giúp.', 'Weak connection, please try again.', 1); }
       finally { n.disabled = false; }
     };
+    if (window.CHE_DO_THU) { // chạy thử: khách đã nhập mã trước khi đặt, nộp luôn cho đơn vừa tạo
+      d.open = true; let cho = ''; try { cho = sessionStorage.getItem('ma-thu-cho') || ''; sessionStorage.removeItem('ma-thu-cho'); } catch { }
+      if (cho) { o.value = cho; setTimeout(() => f.requestSubmit(), 50); }
+    }
     kho.set(ma, d); return d;
   }
   function gan() {

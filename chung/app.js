@@ -28,7 +28,8 @@
   if (!THAT && !f['dau']) { f['dau'] = '1'; donMau(); luu(); }
 
   /* Khách xem đơn */
-  const LOI = { 'cho-tien': 'Chờ thanh toán', 'cho-in': 'Đã nhận tiền, đang chuyển máy in', 'dang-in': 'Đang in', 'xu-ly': 'In xong, tiệm đang làm tiếp', 'cho-lay': 'Xong rồi, mời anh/chị tới lấy', 'da-giao': 'Đã giao', 'can-ho-tro': 'Tiệm đang kiểm tra đơn này', huy: 'Đã hủy' };
+  const CTT = !!window.CHE_DO_THU; // chạy thử, xem che-do-thu.js
+  const LOI = { 'cho-tien': CTT ? 'Chờ mã dùng thử. Chưa có mã thì nhắn Zalo cho tiệm.' : 'Chờ thanh toán', 'cho-in': CTT ? 'Đã nhận đơn, đang chuyển máy in' : 'Đã nhận tiền, đang chuyển máy in', 'dang-in': 'Đang in', 'xu-ly': 'In xong, tiệm đang làm tiếp', 'cho-lay': 'Xong rồi, mời anh/chị tới lấy', 'da-giao': 'Đã giao', 'can-ho-tro': 'Tiệm đang kiểm tra đơn này', huy: 'Đã hủy' };
   function veDon() {
     const cua = (f['cua-toi'] ? JSON.parse(f['cua-toi']) : []).map(ma => docDonC(kho, ma)).filter(p => p && p.trangThai !== 'huy').reverse();
     $('so-don').textContent = cua.filter(p => !['da-giao', 'huy'].includes(p.trangThai)).length; $('so-don').hidden = $('so-don').textContent === '0';
@@ -42,7 +43,7 @@
         c.append(q, el('p', '', 'Quét mã để chuyển khoản, số tiền và nội dung đã điền sẵn'), nd); a.append(c);
       } else if (p.trangThai === 'cho-tien') a.append(el('p', '', `Mã QR đúng số tiền sẽ hiện ở đây khi chạy thật. Nội dung chuyển khoản: SEVQR ${p.ma}`));
       if (!['huy', 'can-ho-tro'].includes(p.trangThai)) {
-        const buoc = [[p.soTien ? 'Thanh toán' : 'Nhận đơn', 'cho-tien'], ['In', 'cho-in', 'dang-in'], ...(p.sauIn.length ? [[p.sauIn[0].ten.split(',')[0], 'xu-ly']] : []), ['Tới lấy', 'cho-lay', 'da-giao']], i = buoc.findIndex(b => b.includes(p.trangThai)), ol = el('ol', 'buoc');
+        const buoc = [[CTT || !p.soTien ? 'Nhận đơn' : 'Thanh toán', 'cho-tien'], ['In', 'cho-in', 'dang-in'], ...(p.sauIn.length ? [[p.sauIn[0].ten.split(',')[0], 'xu-ly']] : []), ['Tới lấy', 'cho-lay', 'da-giao']], i = buoc.findIndex(b => b.includes(p.trangThai)), ol = el('ol', 'buoc');
         ol.append(...buoc.map((b, j) => el('li', j < i || p.trangThai === 'da-giao' ? 'roi' : j === i ? 'dang' : '', b[0]))); a.append(ol);
       }
       if (p.trangThai === 'cho-tien') a.append(oHuy(p));
@@ -55,7 +56,7 @@
     const o = el('div', 'huy'), nutHuy = (chu, c, viec) => { const b = el('button', c, chu); b.type = 'button'; b.onclick = viec; return b; };
     if (dangHuy !== p.ma) { o.append(nutHuy('Hủy đơn', '', () => { dangHuy = p.ma; veDon(); })); return o; }
     o.classList.add('hoi'); o.setAttribute('role', 'group');
-    o.append(el('p', '', 'Hủy đơn này? Đã chuyển khoản rồi thì đừng hủy.'), nutHuy('Giữ lại đơn', 'chinh', () => { dangHuy = ''; veDon(); }),
+    o.append(el('p', '', CTT ? 'Hủy đơn này?' : 'Hủy đơn này? Đã chuyển khoản rồi thì đừng hủy.'), nutHuy('Giữ lại đơn', 'chinh', () => { dangHuy = ''; veDon(); }),
       nutHuy('Đồng ý hủy', '', () => { dangHuy = ''; const q = docDonC(kho, p.ma); if (q?.trangThai === 'cho-tien') { q.trangThai = 'huy'; q.khachHuy = Date.now(); luuC_(kho, q); bao('Đã hủy đơn'); } veHet(); }));
     return o;
   }
@@ -96,10 +97,10 @@
   // Photo và Ảnh thẻ là trang riêng đang chạy: nạp thêm phần nhìn chung vào khung. Hỏng thì trang đó vẫn dùng được như cũ.
   const ghep = i => { try { const d = i.contentDocument, dich = !d.querySelector('.en'), goc = new URL('chung/', location.href).href;
     for (const c of ['nhung.css', 'tra-tien.css', ...(dich ? ['song-ngu.css'] : [])]) { const l = d.createElement('link'); l.rel = 'stylesheet'; l.href = goc + c; d.head.append(l); }
-    for (const c of ['ghep.js', ...(dich ? ['tu-dien.js', 'song-ngu.js'] : []), 'qrcode.js', 'tra-tien.js', 'ma-thu.js']) { const x = d.createElement('script'); x.src = goc + c; x.async = false; d.body.append(x); } } catch { } };
+    for (const c of ['ghep.js', ...(dich ? ['tu-dien.js', 'song-ngu.js'] : []), ...(CTT ? ['che-do-thu.js'] : []), 'qrcode.js', 'tra-tien.js', 'ma-thu.js']) { const x = d.createElement('script'); x.src = goc + c; x.async = false; d.body.append(x); } } catch { } };
   function mo() {
     let m = location.hash.slice(1); if (!TRANG[m] && m !== 'don' && (THAT || m !== 'tiem')) m = 'photo';
-    if (TRANG[m] && !khung[m]) { const i = khung[m] = el('iframe'); i.title = document.querySelector(`[data-m="${m}"]`).textContent.trim(); i.src = TRANG[m]; if (THAT && /^https:/.test(TRANG[m])) i.onload = () => ghep(i); $('khung').append(i); }
+    if (TRANG[m] && !khung[m]) { const i = khung[m] = el('iframe'); i.title = document.querySelector(`[data-m="${m}"]`).textContent.trim(); i.src = TRANG[m]; if (THAT && /^https:/.test(TRANG[m])) { if (CTT) i.style.visibility = 'hidden'; i.onload = () => { ghep(i); if (CTT) { const d = i.contentDocument, x = d?.querySelector('script[src$="che-do-thu.js"]'), hien = () => { i.style.visibility = ''; }; d?.defaultView.CHE_DO_THU ? hien() : x?.addEventListener('load', hien); } }; } $('khung').append(i); }
     for (const k in khung) khung[k].hidden = k !== m;
     $('khung').hidden = !TRANG[m]; $('don').hidden = m !== 'don'; $('tiem').hidden = m !== 'tiem'; $('mo-tiem').hidden = m === 'tiem';
     document.querySelectorAll('nav a').forEach(a => a.dataset.m === m ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));

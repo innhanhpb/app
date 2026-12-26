@@ -12,7 +12,9 @@
   nut.onclick = () => {
     const m = muc(), b = BAI[m]; if (!b) return; hop.querySelector('#hd-ten').textContent = b[0];
     let e; if (b[1] === 'video') { e = document.createElement('video'); e.controls = e.playsInline = e.autoplay = true; e.poster = `huong-dan/${m}.jpg?v=4`; e.src = `huong-dan/${m}.mp4?v=4`; } else { e = new Image(); e.alt = 'Năm bước làm ảnh thẻ trên điện thoại'; e.src = `huong-dan/${m}.webp?v=4`; }
-    xem.replaceChildren(e); hop.showModal();
+    xem.replaceChildren(e);
+    if (window.CHE_DO_THU) { const p = document.createElement('p'); p.style.cssText = 'margin:0;padding:12px 16px;background:#fff7f0;color:#1d2440;font-size:16px;line-height:1.4'; p.dataset.khongDich = ''; p.innerHTML = 'App đang chạy thử: thay bước thanh toán bằng nhập mã dùng thử, hoặc nhắn Zalo cho tiệm.<br><small>Trial run: enter a trial code instead of paying, or message us on Zalo.</small>'; xem.prepend(p); }
+    hop.showModal();
   };
   hop.querySelector('#hd-dong').onclick = () => hop.close();
   hop.addEventListener('click', e => { if (e.target === hop) hop.close(); });
